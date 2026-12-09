@@ -1,40 +1,40 @@
-# Fake Play — Steam Millennium Plugin (Windows & Linux)
+# Fake Play
 
-A **Steam Millennium v3 (Starlight)** plugin that simulates the "In-Game" status for any owned game in your Steam library without installing or opening it. Friends and your Steam profile see you as playing the game while using minimal resources (~2–5 MB RAM, 0% CPU).
+A Steam Millennium v3 (Starlight) plugin for Windows and Linux that shows you as In-Game for any owned Steam title without installing or opening the game. Friends and your Steam profile see the game as running while the background helper uses about 2 to 5 MB of RAM and 0% CPU.
 
 ## Features
 
-- **Library Page Button** — Adds a **Simulate Game / Stop Simulating** button directly next to **PLAY** on every game's Library page.
-- **Millennium Settings Panel** — Displays all active simulations with live elapsed timers, **Stop** / **Stop All** controls, and a Library search / AppID launcher so you never lose track of simulated games.
-- **Auto-Stop on Real Launch** — Automatically stops the simulation and releases the Steamworks IPC session the moment you launch the same game for real.
-- **Conflict Protection** — Prevents starting a simulation for a game that is already genuinely running.
-- **Cross-Platform (Windows & Linux)** — On Windows, the lightweight helper compiles automatically on first run via built-in `.NET Framework csc.exe` (windowless, no console popup); on Linux, it uses system `python3` (`ctypes`) with `steam-runtime-launch-client --host` support.
-- **Clean Shutdown** — Disabling the plugin or exiting Steam cleanly calls `ReleaseUser` + `BReleaseSteamPipe` and terminates all helper processes.
+- Adds a Simulate / Stop Simulating button next to PLAY on every game page in your Steam Library.
+- Lists all active simulations in the Millennium settings panel with elapsed timers, Stop and Stop All controls, and a search box to start games by title or AppID.
+- Stops the simulation automatically and releases the Steamworks IPC session as soon as you launch the same game for real.
+- Blocks starting a simulation if that game is already running.
+- Runs on both Windows and Linux. On Windows, the helper compiles automatically on first run with the built-in `.NET Framework csc.exe` without opening a console window. On Linux, it runs with system `python3` (`ctypes`) and supports `steam-runtime-launch-client --host`.
+- Calls `ReleaseUser` and `BReleaseSteamPipe` and exits all helper processes when you disable the plugin or close Steam.
 
 ## Requirements
 
-- **Steam Millennium** `>= v3.4.0` (with `@steambrew/starlight`)
-- **Bun** `>= v1.0.0` (for building)
-- **Windows**: Windows 10/11 (built-in `.NET Framework 4.x`, no extra tools needed)
-- **Linux**: `python3` (3.8+)
+- Steam Millennium `>= v3.4.0` (with `@steambrew/starlight`)
+- Bun `>= v1.0.0` (for building)
+- Windows 10 or 11 (uses the built-in `.NET Framework 4.x`, no extra tools needed)
+- Linux with `python3` 3.8 or newer
 
-## Build & Install
+## Build and install
 
-1. Extract the archive (outside `Steam/millennium/plugins/`) and run:
+1. Extract the archive outside `Steam/millennium/plugins/` and run:
    ```bash
    bun install
    bunx starlight
    ```
    Starlight builds the `.star` bundle, installs it into Millennium (`<Steam>\millennium\plugins\` on Windows or `~/.local/share/millennium/plugins/` on Linux), and reloads Steam.
 
-   To pack a standalone `.star` archive without installing:
+   To build a standalone `.star` file without installing it:
    ```bash
    bun run pack
    ```
 
-2. Enable **Fake Play** in **Steam → Millennium → Plugins**.
+2. Open Millennium settings in Steam, go to Plugins, and enable Fake Play.
 
-## Project Structure
+## Project structure
 
 ```text
 steam-fake-play/
@@ -54,5 +54,5 @@ steam-fake-play/
 ## Notes
 
 - You must own the game (or have the free-to-play app on your account) for Steam to accept the IPC session.
-- Playtime hours will accumulate while a game is being simulated.
-- It is recommended to stop all simulations before joining VAC-secured servers.
+- Steam counts playtime hours while a game is being simulated.
+- Stop active simulations before joining a VAC-secured server.
