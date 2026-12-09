@@ -1,0 +1,23 @@
+[plugin]
+id = "com.FILISPEEN.fake-play"
+name = "Fake Play"
+version = "1.0.0"
+author = "FILISPEEN"
+description = "Simulate playing Steam games without launching them, with automatic stop on real launch (Windows & Linux)."
+
+[assets]
+resources = ["resources/**/*"]
+
+[backend]
+entry = "backend/main.lua"
+sources = ["backend/**/*.lua"]
+
+[frontend]
+entry = "frontend/index.tsx"
+
+[compiler]
+output_path = "auto"
+
+[dev]
+auto_restart = true
+reload_steamui_when = "both"
